@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Access</title>
+    <style>
+        @font-face {
+            font-family: "PortalFont";
+            src: url("/font.ttf") format("truetype");
+            font-display: swap;
+        }
+
+        :root {
+            --bg: #000000;
+            --panel: #171717;
+            --panel-soft: #121212;
+            --text: #f5f5f5;
+            --muted: #8e8e8e;
+            --line: rgba(255, 255, 255, 0.08);
+            --field: #5d5d5d;
+            --green: #2be06d;
+            --yellow: #ffd84d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.04), transparent 30%), #000;
+            color: var(--text);
+            font-family: "PortalFont", system-ui, sans-serif;
+            letter-spacing: -0.05em;
+        }
+
+        body {
+            padding: 40px 34px;
+        }
+
+        .portal {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(340px, 470px);
+            gap: 52px;
+        }
+
+        .title {
+            font-size: clamp(34px, 4vw, 56px);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin: 0 0 8px;
+        }
+
+        .lead {
+            font-size: 22px;
+            line-height: 1.05;
+            margin: 0;
+        }
+
+        .sublead {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 16px;
+            line-height: 1.1;
+            margin: 4px 0 0;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            max-width: 420px;
+        }
+
+        .input-row input {
+            flex: 1;
+            height: 38px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: var(--field);
+            color: white;
+            padding: 0 14px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .input-row input:focus {
+            border-color: rgba(255,255,255,0.24);
+        }
+
+        .input-row button {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 8px;
+            background: #616161;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .status-block {
+            margin-top: 86px;
+        }
+
+        .status-title {
+            font-size: clamp(34px, 3.2vw, 52px);
+            line-height: 0.95;
+            margin: 0 0 24px;
+            letter-spacing: -0.03em;
+        }
+
+        .status-line {
+            font-size: 22px;
+            line-height: 1.08;
+            margin: 0 0 32px;
+        }
+
+        .metric {
+            margin-bottom: 34px;
+        }
+
+        .metric-main {
+            font-size: 22px;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .metric-sub {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.08;
+            margin-top: 2px;
+        }
+
+        .instruction h2 {
+            margin: 0 0 26px;
+            font-size: clamp(34px, 3vw, 52px);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+        }
+
+        .instruction ol {
+            margin: 0;
+            padding-left: 34px;
+            display: grid;
+            gap: 18px;
+            font-size: 22px;
+            line-height: 1.15;
+        }
+
+        .instruction a {
+            color: inherit;
+            text-underline-offset: 4px;
+        }
+
+        .config-box {
+            margin-top: 18px;
+            border-radius: 18px;
+            background: #171717;
+            border: 1px solid var(--line);
+            padding: 18px 16px 14px;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #d8d8d8;
+            font-size: 12px;
+            line-height: 1.35;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .copy-row {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .copy-row button {
+            border: 0;
+            border-radius: 10px;
+            background: #050505;
+            color: white;
+            padding: 10px 18px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .error {
+            margin-top: 12px;
+            color: #ff7676;
+            font-size: 15px;
+        }
+
+        .success {
+            color: var(--green);
+        }
+
+        @media (max-width: 980px) {
+            body {
+                padding: 28px 20px 42px;
+            }
+
+            .portal {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .status-block {
+                margin-top: 56px;
+            }
+
+            .instruction ol {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portal">
+        <section>
+            <p class="lead">Спасибо за покупку!</p>
+            <p class="sublead">для активации ключа введите его в поле</p>
+
+            <div class="input-row">
+                <input id="keyInput" type="text" placeholder="agp_..." autocomplete="off">
+                <button id="activateBtn" aria-label="activate key">→</button>
+            </div>
+            <div id="lookupError" class="error hidden"></div>
+
+            <div class="status-block">
+                <h1 class="status-title">Информация о ключе <span id="keyMask">******</span>.</h1>
+
+                <p class="status-line" id="keyStatusLine">Введите ключ, чтобы увидеть информацию.</p>
+
+                <div class="metric">
+                    <p class="metric-main" id="tokenLimitLine">Ваш лимит по токенам: —</p>
+                    <p class="metric-main" id="tokenUsageLine">Вы использовали — токенов</p>
+                    <div class="metric-sub" id="tokenRemainingLine">Остаток —</div>
+                </div>
+
+                <div class="metric">
+                    <p class="metric-main" id="dateLimitLine">Ваш лимит по дате: —</p>
+                    <div class="metric-sub" id="dateRemainingLine">Осталось —</div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="instruction">
+            <h2>Как использовать ключ?:</h2>
+
+            <ol>
+                <li>Скачайте Claude Code с <a href="https://claude.ai/download" target="_blank" rel="noopener noreferrer">официального сайта</a></li>
+                <li>Откройте консоль (cmd) в любой папке на компьютере, завершите начальную настройку</li>
+                <li>Откройте путь - диск C - Пользователи - ваш пользователь - .claude</li>
+                <li>Откройте файл .settings с помощью блокнота. Полностью очистите его и вставьте в него этот текст:</li>
+            </ol>
+
+            <div class="config-box">
+                <pre id="configPreview">{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "",
+    "ANTHROPIC_BASE_URL": "",
+    "ANTHROPIC_MODEL": "claude-opus-4-6-thinking",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6-thinking",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-4-6",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-4-6",
+    "ENABLE_EXPERIMENTAL_MCP_CLI": "true"
+  },
+  "theme": "dark"
+}</pre>
+                <div class="copy-row">
+                    <button id="copyConfigBtn">Скопировать текст</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/js/client-portal.js"></script>
+</body>
+</html>
